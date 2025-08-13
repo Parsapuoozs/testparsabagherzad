@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>باغ تالار فردین</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+    <style>
+        @font-face {
+            font-family: 'Vazir';
+            src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/Vazir.woff2') format('woff2');
+            font-weight: normal;
+            font-style: normal;
+        }
+        
+        :root {
+            --primary-color: #ffffff;
+            --secondary-color: #7fd1d8;
+            --accent-color: #4ecdc4;
+            --text-color: #333333;
+            --dark-text: #1a1a1a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazir', sans-serif;
+        }
+        
+        body {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+        
+        /* Header Styles */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.8)), 
+                        url('https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            padding: 0 20px;
+        }
+        
+        h1 {
+            font-size: 4rem;
+            color: var(--dark-text);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s ease forwards;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Stats Section */
+        .stats {
+            background-color: var(--secondary-color);
+            padding: 60px 20px;
+            text-align: center;
+            color: var(--primary-color);
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .stat-item {
+            margin: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .stat-number {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .stat-title {
+            font-size: 1.5rem;
+        }
+        
+        /* About Section */
+        .about {
+            padding: 80px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .about-box {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .about h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--dark-text);
+        }
+        
+        .about p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        /* Gallery Section */
+        .gallery {
+            padding: 80px 20px;
+            background-color: #f9f9f9;
+        }
+        
+        .gallery h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--dark-text);
+        }
+        
+        .swiper {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .swiper-slide {
+            background-position: center;
+            background-size: cover;
+            width: 300px;
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .swiper-slide:hover {
+            transform: scale(1.05);
+        }
+        
+        .swiper-slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Video Section */
+        .video-section {
+            padding: 80px 20px;
+            text-align: center;
+        }
+        
+        .video-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--dark-text);
+        }
+        
+        .video-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .video-container video {
+            width: 100%;
+            display: block;
+        }
+        
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .play-button:hover {
+            background-color: var(--secondary-color);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        
+        .play-button i {
+            color: var(--dark-text);
+            font-size: 30px;
+            margin-right: -5px;
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            padding: 80px 20px;
+            background-color: #f9f9f9;
+        }
+        
+        .testimonials h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--dark-text);
+        }
+        
+        .testimonials-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .testimonial-card {
+            background-color: var(--primary-color);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 350px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-left: 15px;
+        }
+        
+        .testimonial-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--dark-text);
+        }
+        
+        .testimonial-text {
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+        
+        /* Footer Buttons */
+        .footer-buttons {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+        
+        .action-button {
+            padding: 15px 25px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .call-button {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+        }
+        
+        .instagram-button {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+        }
+        
+        .action-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .stat-number {
+                font-size: 3rem;
+            }
+            
+            .stat-title {
+                font-size: 1.2rem;
+            }
+            
+            .about-box {
+                padding: 20px;
+            }
+            
+            .swiper-slide {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .footer-buttons {
+                width: 90%;
+                justify-content: center;
+            }
+            
+            .action-button {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .stats-container {
+                flex-direction: column;
+            }
+            
+            .testimonials-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .footer-buttons {
+                flex-direction: column;
+                width: calc(100% - 40px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>باغ تالار فردین</h1>
+    </header>
+    
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-number" data-count="100">0</div>
+                <div class="stat-title">اجاره موفق</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-count="100">0</div>
+                <div class="stat-title">میزان رضایت کاربران</div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="about">
+        <div class="about-box">
+            <h2>تالاری به یاد ماندنی</h2>
+            <p>باغ تالار فردین با بیش از یک دهه تجربه درخشان، میزبان بهترین مراسمات و رویدادهای شماست. این مجموعه با معماری منحصر به فرد و فضایی دلنشین، محیطی ایده‌آل برای مراسم عروسی، جشن‌ها و همایش‌های شما فراهم می‌کند.</p>
+            <p>ما با تیمی حرفه‌ای و دلسوز، از کوچکترین جزئیات مراسم شما مراقبت می‌کنیم تا روزی به یاد ماندنی را برای شما و مهمانان‌تان رقم بزنیم. کیفیت خدمات و رضایت مشتریان همواره اولویت اصلی ما بوده است.</p>
+        </div>
+    </section>
+    
+<section class="gallery">
+    <h2>گالری تصاویر</h2>
+    <div class="swiper">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide">
+                <img src="https://panel.talarkadeh.com/storage/2025/8/avatars/1754741421_PAPION-7.webp" alt="تالار فردین">
+            </div>
+            <div class="swiper-slide">
+                <img src="https://tottiya.ir/wp-content/uploads/%D8%AA%D8%A7%D9%84%D8%A7%D8%B1-%D9%86%D9%81%DB%8C%D8%B3-%D8%A8%D9%87%D8%B4%D9%87%D8%B1.jpg" alt="تالار فردین">
+            </div>
+            <div class="swiper-slide">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvULWWPTF4bfUpPsItv5XjZGa2m2uEoVlK0A&s" alt="تالار فردین">
+            </div>
+            <div class="swiper-slide">
+                <img src="https://www.talarkadeh.com/wp-content/uploads/96a715b4090ec5c053ac6a42f54c64a7.jpg" alt="تالار فردین">
+            </div>
+            <div class="swiper-slide">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLNYHBcaZHIyHXrSsVBaDifS6zUdWWriM1pA&s" alt="تالار فردین">
+            </div>
+        </div>
+    </div>
+</section>
+<section class="video-section">
+    <h2>ویدیوی معرفی تالار</h2>
+    <div class="video-container">
+        <video poster="https://luxtehran.com/wp-content/uploads/2019/01/T37-1.jpg">
+            <source src="https://s46.namasha.com/videos/7502414943.mp4" type="video/mp4">
+            مرورگر شما از ویدیو پشتیبانی نمی‌کند.
+        </video>
+        <div class="play-button">
+            <i class="fas fa-play"></i>
+        </div>
+    </div>
+</section>    
+    <section class="testimonials">
+        <h2>نظرات مشتریان</h2>
+        <div class="testimonials-container">
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="مریم محمدی" class="testimonial-img">
+                    <div>
+                        <div class="testimonial-name">مریم محمدی</div>
+                        <div>عروس</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">تالار فردین بهترین انتخاب ما برای مراسم عروسی‌مان بود. فضای زیبا و خدمات بی‌نظیرش خاطره‌ای فراموش‌نشدنی برای ما و مهمانان‌مان ساخت.</p>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="علی رضایی" class="testimonial-img">
+                    <div>
+                        <div class="testimonial-name">علی رضایی</div>
+                        <div>داماد</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">تیم حرفه‌ای تالار فردین تمام دغدغه‌های ما را برطرف کردند. از غذا تا دکوراسیون و برنامه‌ریزی، همه چیز عالی بود.</p>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <img src="https://randomuser.me/api/portraits/women/63.jpg" alt="سارا حسینی" class="testimonial-img">
+                    <div>
+                        <div class="testimonial-name">سارا حسینی</div>
+                        <div>مهمان</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">به عنوان مهمان در چندین مراسم در تالار فردین شرکت کرده‌ام. همیشه فضای تمیز، غذاهای خوشمزه و برخورد گرم پرسنل رو تحسین کردم.</p>
+            </div>
+        </div>
+    </section>
+    
+    <div class="footer-buttons">
+        <button class="action-button call-button" onclick="window.location.href='tel:+989123456789'">
+            <i class="fas fa-phone"></i>
+            تماس مستقیم
+        </button>
+        <button class="action-button instagram-button" onclick="window.open('https://instagram.com/ferdin.hall', '_blank')">
+            <i class="fab fa-instagram"></i>
+            اینستاگرام
+        </button>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <script>
+        // Initialize Swiper
+        const swiper = new Swiper('.swiper', {
+            loop: true,
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
+            slidesPerView: 'auto',
+            centeredSlides: true,
+            spaceBetween: 30,
+            breakpoints: {
+                768: {
+                    slidesPerView: 3,
+                },
+                480: {
+                    slidesPerView: 2,
+                }
+            }
+        });
+        
+        // Counter Animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            const speed = 200; // Lower is faster
+            
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-count');
+                const count = +counter.innerText;
+                const increment = target / speed;
+                
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(animateCounters, 1);
+                } else {
+                    counter.innerText = target;
+                }
+            });
+        }
+        
+        // Play Video
+        const videoContainer = document.querySelector('.video-container');
+        const video = videoContainer.querySelector('video');
+        const playButton = videoContainer.querySelector('.play-button');
+        
+        playButton.addEventListener('click', () => {
+            video.play();
+            playButton.style.display = 'none';
+        });
+        
+        video.addEventListener('click', () => {
+            video.pause();
+            playButton.style.display = 'flex';
+        });
+        
+        // Scroll Animations
+        function checkScroll() {
+            const elements = document.querySelectorAll('.stat-item, .about-box, .testimonial-card');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+        
+        // Event Listeners
+        window.addEventListener('load', () => {
+            setTimeout(animateCounters, 500);
+        });
+        
+        window.addEventListener('scroll', checkScroll);
+        window.addEventListener('load', checkScroll);
+    </script>
+</body>
+</html>
